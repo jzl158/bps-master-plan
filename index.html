@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Block Party South · Master Plan</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=DM+Mono:wght@400;500&family=Barlow:wght@400;500;600&display=swap');
+  :root {
+    --orange:#E87722; --white:#FFFFFF; --black:#0A0A0A;
+    --gray:#1A1A1A; --gray2:#222222; --muted:#888888; --border:#2A2A2A;
+    --content:#FB7185;
+    --marlon:#FF4D4D; --bubba:#5B8CFF; --tia:#C084FC;
+    --joe:#34D399; --syreeta:#C8F135; --jrich:#FB7185;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;min-height:100vh;}
+
+  .header{border-bottom:1px solid var(--border);padding:20px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--black);z-index:100;}
+  .header-left{display:flex;align-items:baseline;gap:16px;}
+  .brand{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;letter-spacing:2px;text-transform:uppercase;}
+  .brand span{color:var(--orange);}
+  .subtitle{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+  .countdown{font-family:'DM Mono',monospace;font-size:12px;color:var(--orange);letter-spacing:1px;}
+
+  .tabs{display:flex;border-bottom:1px solid var(--border);padding:0 40px;}
+  .tab-btn{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:14px 24px;cursor:pointer;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;transition:all 0.2s;}
+  .tab-btn:hover{color:var(--white);}
+  .tab-btn.active{color:var(--white);border-bottom-color:var(--orange);}
+  .tab-btn.ct.active{color:var(--content);border-bottom-color:var(--content);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  .legend{padding:16px 40px;display:flex;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);align-items:center;}
+  .legend-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-right:4px;}
+  .ltag{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:4px;border:1px solid var(--border);}
+  .ldot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+  .main{padding:32px 40px;}
+
+  .stats-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:40px;border-radius:4px;overflow:hidden;}
+  .stat-cell{background:var(--gray);padding:16px 20px;text-align:center;}
+  .stat-num{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:900;color:var(--orange);line-height:1;}
+  .stat-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+
+  .meetings-section{background:var(--gray);border:1px solid var(--border);border-top:2px solid var(--orange);border-radius:4px;margin-bottom:48px;overflow:hidden;}
+  .meetings-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+  .meetings-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:1px;}
+  .meetings-badge{font-family:'DM Mono',monospace;font-size:10px;color:var(--orange);border:1px solid var(--orange);padding:2px 8px;border-radius:2px;letter-spacing:1px;}
+  .meeting-card{padding:16px 20px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:160px 1fr auto;gap:16px;align-items:start;}
+  .meeting-card:last-child{border-bottom:none;}
+  .meeting-freq{font-family:'DM Mono',monospace;font-size:10px;color:var(--orange);letter-spacing:1px;text-transform:uppercase;padding-top:2px;}
+  .meeting-name{font-size:14px;font-weight:600;margin-bottom:4px;}
+  .meeting-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+
+  .phase{margin-bottom:48px;}
+  .phase-header{display:flex;align-items:baseline;gap:16px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+  .phase-num{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:2px;}
+  .phase-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;text-transform:uppercase;}
+  .phase-dates{font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:1px;margin-left:auto;}
+  .task-grid{display:grid;gap:8px;}
+  .task-row{display:grid;grid-template-columns:140px 1fr auto;gap:16px;align-items:start;padding:14px 16px;background:var(--gray);border:1px solid var(--border);border-left:3px solid var(--border);border-radius:4px;transition:all 0.2s;}
+  .task-row:hover{background:var(--gray2);}
+  .task-row.is-meeting{border-left-color:var(--orange);}
+  .task-row.is-content{border-left-color:var(--content);}
+  .task-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);padding-top:2px;white-space:nowrap;}
+  .task-title{font-size:14px;font-weight:600;margin-bottom:4px;}
+  .task-detail{font-size:12px;color:var(--muted);line-height:1.5;}
+  .task-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+  .badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:2px;white-space:nowrap;}
+  .badge-meeting{color:var(--orange);border:1px solid var(--orange);}
+  .badge-content{color:var(--content);border:1px solid var(--content);}
+  .owner-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:100px;}
+  .odot{width:10px;height:10px;border-radius:50%;position:relative;}
+  .odot:hover::after{content:attr(title);position:absolute;bottom:14px;right:0;background:var(--gray2);color:var(--white);padding:3px 8px;border-radius:3px;font-size:10px;white-space:nowrap;font-family:'DM Mono',monospace;border:1px solid var(--border);z-index:50;}
+
+  /* CONTENT SERIES */
+  .series-hero{background:var(--gray);border:1px solid var(--border);border-top:2px solid var(--content);border-radius:4px;padding:28px 32px;margin-bottom:32px;display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .series-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:40px;text-transform:uppercase;line-height:1;margin-bottom:10px;}
+  .series-name span{color:var(--content);}
+  .series-tagline{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+  .series-pills{display:flex;gap:8px;flex-wrap:wrap;}
+  .series-pill{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:2px;border:1px solid var(--border);color:var(--muted);}
+  .series-pill.hot{color:var(--content);border-color:var(--content);}
+  .series-meta{display:grid;gap:12px;}
+  .meta-row{display:flex;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+  .meta-row:last-child{border-bottom:none;padding-bottom:0;}
+  .meta-key{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;min-width:90px;}
+  .meta-val{font-size:13px;font-weight:500;}
+  .meta-val span{color:var(--content);}
+
+  .timeline-strip{background:var(--gray);border:1px solid var(--border);border-radius:4px;padding:20px 24px;margin-bottom:32px;overflow-x:auto;}
+  .timeline-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:16px;}
+  .timeline-track{display:flex;min-width:800px;}
+  .tl-month{flex:1;border-right:1px solid var(--border);padding-right:12px;margin-right:12px;}
+  .tl-month:last-child{border-right:none;margin-right:0;}
+  .tl-month-name{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+  .tl-eps{display:flex;flex-direction:column;gap:6px;}
+  .tl-ep{font-size:10px;padding:4px 8px;border-radius:3px;line-height:1.4;border-left:2px solid;}
+  .tl-ep.build{border-left-color:var(--joe);background:rgba(52,211,153,0.08);color:var(--joe);}
+  .tl-ep.rally{border-left-color:var(--tia);background:rgba(192,132,252,0.08);color:var(--tia);}
+  .tl-ep.culture{border-left-color:var(--content);background:rgba(251,113,133,0.08);color:var(--content);}
+  .tl-ep.crossover{border-left-color:var(--orange);background:rgba(232,119,34,0.08);color:var(--orange);}
+
+  .ep-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;align-items:center;}
+  .ep-filter-label{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+  .ep-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:3px;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;transition:all 0.2s;}
+  .ep-btn:hover{color:var(--white);border-color:var(--muted);}
+  .ep-btn.active{color:var(--white);border-color:var(--white);background:rgba(255,255,255,0.06);}
+
+  .episodes-grid{display:grid;gap:12px;}
+  .ep-card{background:var(--gray);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all 0.2s;}
+  .ep-card:hover{background:var(--gray2);}
+  .ep-top{display:grid;grid-template-columns:56px 1fr auto;}
+  .ep-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--border);padding:16px 12px 16px 16px;display:flex;align-items:center;border-right:1px solid var(--border);}
+  .ep-main{padding:14px 16px;}
+  .ep-header{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;}
+  .ep-title{font-size:15px;font-weight:700;}
+  .ep-track{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:2px;}
+  .ep-track.build{background:rgba(52,211,153,0.12);color:var(--joe);border:1px solid rgba(52,211,153,0.3);}
+  .ep-track.rally{background:rgba(192,132,252,0.12);color:var(--tia);border:1px solid rgba(192,132,252,0.3);}
+  .ep-track.culture{background:rgba(251,113,133,0.12);color:var(--content);border:1px solid rgba(251,113,133,0.3);}
+  .ep-track.crossover{background:rgba(232,119,34,0.12);color:var(--orange);border:1px solid rgba(232,119,34,0.3);}
+  .ep-desc{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:10px;}
+  .ep-formats{display:flex;gap:6px;flex-wrap:wrap;}
+  .ep-format{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;padding:2px 8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:2px;color:var(--muted);}
+  .ep-meta{padding:14px 16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;border-left:1px solid var(--border);min-width:150px;}
+  .ep-date{font-family:'DM Mono',monospace;font-size:10px;color:var(--content);text-align:right;}
+  .ep-who{font-size:11px;color:var(--muted);text-align:right;line-height:1.5;}
+  .ep-who strong{color:var(--white);}
+  .ep-status{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:2px;}
+  .ep-status.upcoming{color:var(--muted);border:1px solid var(--border);}
+  .ep-status.anchor{color:var(--orange);border:1px solid var(--orange);}
+  .ep-status.finale{color:var(--content);border:1px solid var(--content);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="brand">Block Party <span>South.</span></div>
+    <div class="subtitle">Master Plan · May 16 → Sep 19, 2026</div>
+  </div>
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="plan">📋 Project Plan</button>
+  <button class="tab-btn ct" data-tab="content">🎙 Content Series</button>
+</div>
+
+<!-- ═══════════ PROJECT PLAN TAB ═══════════ -->
+<div class="tab-panel active" id="tab-plan">
+  <div class="legend">
+    <span class="legend-label">Team →</span>
+    <div class="ltag" style="color:var(--marlon)"><div class="ldot" style="background:var(--marlon)"></div>Marlon</div>
+    <div class="ltag" style="color:var(--bubba)"><div class="ldot" style="background:var(--bubba)"></div>Bubba</div>
+    <div class="ltag" style="color:var(--tia)"><div class="ldot" style="background:var(--tia)"></div>Tia</div>
+    <div class="ltag" style="color:var(--joe)"><div class="ldot" style="background:var(--joe)"></div>Joe</div>
+    <div class="ltag" style="color:var(--syreeta)"><div class="ldot" style="background:var(--syreeta)"></div>Syreeta</div>
+    <div class="ltag" style="color:var(--jrich)"><div class="ldot" style="background:var(--jrich)"></div>JRich</div>
+  </div>
+  <div class="main">
+    <div class="stats-bar">
+      <div class="stat-cell"><div class="stat-num">18</div><div class="stat-label">Weeks Out</div></div>
+      <div class="stat-cell"><div class="stat-num">4</div><div class="stat-label">Phases</div></div>
+      <div class="stat-cell"><div class="stat-num">$50K</div><div class="stat-label">Top Tier Sponsor</div></div>
+      <div class="stat-cell"><div class="stat-num">350+</div><div class="stat-label">Target Attendance</div></div>
+      <div class="stat-cell"><div class="stat-num">12</div><div class="stat-label">Content Episodes</div></div>
+      <div class="stat-cell"><div class="stat-num">Sep 19</div><div class="stat-label">Event Day</div></div>
+    </div>
+
+    <div class="meetings-section">
+      <div class="meetings-header">
+        <div class="meetings-title">Standing Meetings</div>
+        <div class="meetings-badge">Recurring Cadence</div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq">Weekly · Mon</div>
+        <div><div class="meeting-name">All-Hands Sync</div><div class="meeting-desc">30-min pulse. Each lead gives a 2-min status update. Blockers surfaced, decisions made. Joe & Tia run the agenda, Marlon closes with sponsor/strategic updates.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--marlon)" title="Marlon"></div><div class="odot" style="background:var(--bubba)" title="Bubba"></div><div class="odot" style="background:var(--tia)" title="Tia"></div><div class="odot" style="background:var(--joe)" title="Joe"></div><div class="odot" style="background:var(--syreeta)" title="Syreeta"></div><div class="odot" style="background:var(--jrich)" title="JRich"></div></div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq">Bi-weekly · Thu</div>
+        <div><div class="meeting-name">Ops & Money Check-In</div><div class="meeting-desc">Tia-led: sponsor contract status, budget burn, F&B vendor updates, payments pipeline. Marlon joins for sponsor relationship context.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--marlon)" title="Marlon"></div><div class="odot" style="background:var(--tia)" title="Tia"></div></div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq">Bi-weekly · Wed</div>
+        <div><div class="meeting-name">Programming Deep-Dive</div><div class="meeting-desc">Joe leads: Build track agenda, speaker confirmations, Skylark on-site integration, incubator demo slot curation. Syreeta joins for noob track coordination.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--joe)" title="Joe"></div><div class="odot" style="background:var(--syreeta)" title="Syreeta"></div></div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq">Monthly</div>
+        <div><div class="meeting-name">Sponsor Pipeline Review</div><div class="meeting-desc">Marlon + Tia: review outbound status for Solana Foundation, World Foundation, CleanSpark, OVHcloud, SWC GA. Update pitch materials, assign next actions.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--marlon)" title="Marlon"></div><div class="odot" style="background:var(--tia)" title="Tia"></div></div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq">Monthly</div>
+        <div><div class="meeting-name">Content × Event Sync</div><div class="meeting-desc">JRich + Tia + Joe + Bubba: review upcoming episode lineup, confirm guests, align content drops with event announcements. Ensures the series builds toward Sept 19.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--jrich)" title="JRich"></div><div class="odot" style="background:var(--tia)" title="Tia"></div><div class="odot" style="background:var(--joe)" title="Joe"></div><div class="odot" style="background:var(--bubba)" title="Bubba"></div></div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq">As-needed</div>
+        <div><div class="meeting-name">Culture & Afterparty Check-In</div><div class="meeting-desc">JRich + Marlon + Joe + Tia: talent lineup, venue logistics, sound/production vendors, cultural partnerships. Bubba looped in when promotional materials are needed.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--jrich)" title="JRich"></div><div class="odot" style="background:var(--marlon)" title="Marlon"></div><div class="odot" style="background:var(--joe)" title="Joe"></div><div class="odot" style="background:var(--tia)" title="Tia"></div><div class="odot" style="background:var(--bubba)" title="Bubba"></div></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header"><div class="phase-num">01 / 04</div><div class="phase-name">Foundation & Lock-In</div><div class="phase-dates">May 16 → Jun 20</div></div>
+      <div class="task-grid" id="grid1"></div>
+    </div>
+    <div class="phase">
+      <div class="phase-header"><div class="phase-num">02 / 04</div><div class="phase-name">Build & Announce</div><div class="phase-dates">Jun 21 → Jul 31</div></div>
+      <div class="task-grid" id="grid2"></div>
+    </div>
+    <div class="phase">
+      <div class="phase-header"><div class="phase-num">03 / 04</div><div class="phase-name">Activation & Marketing Push</div><div class="phase-dates">Aug 1 → Sep 5</div></div>
+      <div class="task-grid" id="grid3"></div>
+    </div>
+    <div class="phase">
+      <div class="phase-header"><div class="phase-num">04 / 04</div><div class="phase-name">Final Sprint & Event Week</div><div class="phase-dates">Sep 6 → Sep 19</div></div>
+      <div class="task-grid" id="grid4"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONTENT SERIES TAB ═══════════ -->
+<div class="tab-panel" id="tab-content">
+  <div class="main">
+    <div class="series-hero">
+      <div>
+        <div class="series-name">Sound &<br><span>Sovereignty.</span></div>
+        <div class="series-tagline">A bi-weekly video and audio series produced with JRich — bridging Atlanta's music culture with the crypto policy conversation ahead of Block Party South. Each episode connects a Build track topic or Rally theme to the people and culture already living it.</div>
+        <div class="series-pills">
+          <div class="series-pill hot">🎙 Hosted by JRich</div>
+          <div class="series-pill">12 Episodes</div>
+          <div class="series-pill">Jun 14 → Sep 19</div>
+          <div class="series-pill">Bi-weekly drop</div>
+          <div class="series-pill hot">IG · YouTube · Spotify</div>
+        </div>
+      </div>
+      <div class="series-meta">
+        <div class="meta-row"><div class="meta-key">Host</div><div class="meta-val"><span>JRich</span> — Grammy-nominated engineer, Atlanta music network</div></div>
+        <div class="meta-row"><div class="meta-key">Co-producers</div><div class="meta-val">Joe (Build topics) · Tia (Rally topics) · Bubba (distribution)</div></div>
+        <div class="meta-row"><div class="meta-key">Format</div><div class="meta-val">~20 min video conversation + 60-sec Reel/Short + audiogram</div></div>
+        <div class="meta-row"><div class="meta-key">Cadence</div><div class="meta-val">Every other <span>Saturday</span>, dropping 9am ET</div></div>
+        <div class="meta-row"><div class="meta-key">Builds toward</div><div class="meta-val"><span>Sep 19</span> — Block Party South, Atlanta</div></div>
+      </div>
+    </div>
+
+    <div class="timeline-strip">
+      <div class="timeline-label">Episode Calendar — Jun → Sep 2026</div>
+      <div class="timeline-track">
+        <div class="tl-month">
+          <div class="tl-month-name">June</div>
+          <div class="tl-eps">
+            <div class="tl-ep build">Ep 01 · Jun 14<br>What Is Crypto, Really?</div>
+            <div class="tl-ep rally">Ep 02 · Jun 28<br>Why Your Vote Is a Money Vote</div>
+          </div>
+        </div>
+        <div class="tl-month">
+          <div class="tl-month-name">July</div>
+          <div class="tl-eps">
+            <div class="tl-ep build">Ep 03 · Jul 12<br>Wallets, Stablecoins & the Black Dollar</div>
+            <div class="tl-ep rally">Ep 04 · Jul 26<br>Georgia on the Map</div>
+          </div>
+        </div>
+        <div class="tl-month">
+          <div class="tl-month-name">August</div>
+          <div class="tl-eps">
+            <div class="tl-ep build">Ep 05 · Aug 9<br>Building in the South</div>
+            <div class="tl-ep culture">Ep 06 · Aug 16<br>Music, Money & Masters</div>
+            <div class="tl-ep rally">Ep 07 · Aug 23<br>Register. Show Up. Vote.</div>
+            <div class="tl-ep crossover">Ep 08 · Aug 30<br>The Noob's Starter Pack</div>
+          </div>
+        </div>
+        <div class="tl-month">
+          <div class="tl-month-name">September</div>
+          <div class="tl-eps">
+            <div class="tl-ep build">Ep 09 · Sep 6<br>NFTs, Culture & Ownership</div>
+            <div class="tl-ep rally">Ep 10 · Sep 6<br>Candidates on Crypto</div>
+            <div class="tl-ep crossover">Ep 11 · Sep 13<br>What Happens at BPS</div>
+            <div class="tl-ep culture">Ep 12 · Sep 19<br>🔴 LIVE from Block Party South</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ep-filter">
+      <span class="ep-filter-label">Filter →</span>
+      <button class="ep-btn active" data-track="all">All</button>
+      <button class="ep-btn" data-track="build" style="color:var(--joe)">🟢 The Build</button>
+      <button class="ep-btn" data-track="rally" style="color:var(--tia)">🟣 The Rally</button>
+      <button class="ep-btn" data-track="culture" style="color:var(--content)">🔴 Culture</button>
+      <button class="ep-btn" data-track="crossover" style="color:var(--orange)">🟠 Crossover</button>
+    </div>
+
+    <div class="episodes-grid" id="episodesGrid"></div>
+  </div>
+</div>
+
+<script>
+var COLORS = {
+  marlon:'#FF4D4D', bubba:'#5B8CFF', tia:'#C084FC',
+  joe:'#34D399', syreeta:'#C8F135', jrich:'#FB7185'
+};
+
+var tasks = [
+  // PHASE 1
+  {phase:1,date:'May 16-23',title:'Venue Scouting Decision',detail:'Lock in West End venue shortlist. Tia and Marlon evaluate 2-3 options for capacity, licensing, and vibe.',owners:['tia','marlon'],meeting:false,content:false},
+  {phase:1,date:'May 16-23',title:'Sponsor Deck Finalized',detail:'Joe, Tia and Marlon do final review of BPS deck. Confirm tier pricing and any custom packages for Solana Foundation, CleanSpark, OVHcloud.',owners:['joe','tia','marlon'],meeting:false,content:false},
+  {phase:1,date:'May 16-23',title:'Roles & Responsibilities Doc',detail:'Bubba documents each lane in a shared document. Prevents collision as volume increases.',owners:['bubba'],meeting:false,content:false},
+  {phase:1,date:'May 16-23',title:'Content Series Concept + Episode Map',detail:'JRich + Joe + Tia + Bubba: lock the series name, format, and 12-episode arc. Assign episode topic ownership. Schedule recording days.',owners:['jrich','joe','tia  ','bubba'],meeting:false,content:true},
+  {phase:1,date:'May 23',title:'Kickoff: Full Team Alignment',detail:'One-time 90-min session. Review the deck together, assign workstreams, set Phase 1 OKRs. Content series presented to full team.',owners:['marlon','bubba','tia','joe','syreeta','jrich'],meeting:true,content:false},
+  {phase:1,date:'May 24-31',title:'Venue Contract Signed',detail:'Tia executes venue agreement. Marlon co-signs. Bubba archives contract and adds venue to all materials.',owners:['tia','marlon'],meeting:false,content:false},
+  {phase:1,date:'May 24-31',title:'Sponsor Outbound Wave 1',detail:'Marlon + Tia send first round to Marquee and Stage tier targets: SWC GA, CleanSpark, Solana Foundation, World Foundation, OVHcloud.',owners:['marlon','tia'],meeting:false,content:false},
+  {phase:1,date:'May 24-31',title:'Ticket Platform Set Up',detail:'Tia selects ticketing platform, sets up registration tiers (VIP, GA). Bubba creates event landing page with registration CTA.',owners:['tia','bubba'],meeting:false,content:false},
+  {phase:1,date:'May 31-Jun 7',title:'Ep 01 Recorded: What Is Crypto, Really?',detail:'JRich records with Joe or a Build speaker guest. Shot at ABC or JRich studio. Bubba distributes to all channels. Drops Jun 14 to kick off the series.',owners:['jrich','joe','bubba'],meeting:false,content:true},
+  {phase:1,date:'Jun 1-7',title:'Build Track Speaker Wishlist',detail:'Joe drafts 15-person longlist for The Build: founders, ABC incubator companies, policy voices. Marlon reviews and flags warm intros.',owners:['joe','marlon'],meeting:false,content:false},
+  {phase:1,date:'Jun 1-7',title:'Noob Track Curriculum Draft',detail:'Syreeta outlines the beginner session: wallets, stablecoins, voting + crypto policy. 3 hrs of content.',owners:['syreeta'],meeting:false,content:false},
+  {phase:1,date:'Jun 1-7',title:'Rally Stage Speaker Outreach',detail:'Tia initiates outreach to Georgia legislators and Congressional candidates for the 4-6pm Rally. Marlon provides relationship bridges.',owners:['tia','marlon'],meeting:false,content:false},
+  {phase:1,date:'Jun 1-7',title:'Social Launch Strategy',detail:'Bubba drafts the launch content plan: teaser, announcement, speaker reveals, ticket launch. Layered with series episode drops.',owners:['bubba'],meeting:false,content:false},
+  {phase:1,date:'Jun 8-14',title:'Ep 02 Recorded: Why Your Vote Is a Money Vote',detail:'JRich hosts Tia. The connection between the crypto policy fight and 2026 midterms told through Atlanta lens. Drops Jun 28.',owners:['jrich','tia','bubba'],meeting:false,content:true},
+  {phase:1,date:'Jun 8-14',title:'Skylark Integration Scoped',detail:'Joe scopes how Skylark powers the on-site experience: wallet drops, pledge tracking, attendee quests. Drafts the integration spec.',owners:['joe'],meeting:false,content:false},
+  {phase:1,date:'Jun 8-14',title:'F&B Vendor Shortlist',detail:'Tia identifies 3 F&B vendors, gets initial quotes. West End preference. Budget estimate to Marlon by EOW.',owners:['tia'],meeting:false,content:false},
+  {phase:1,date:'Jun 8-14',title:'Afterparty Talent Wishlist',detail:'JRich assembles lineup wishlist + cost range. Sends to Marlon for budget alignment.',owners:['jrich','marlon'],meeting:false,content:false},
+  {phase:1,date:'Jun 14',title:'Ep 01 Drops: What Is Crypto, Really?',detail:'Series launch across IG, YouTube, Spotify. Bubba executes coordinated social push. JRich shares to his music industry network.',owners:['jrich','bubba'],meeting:false,content:true},
+  {phase:1,date:'Jun 15',title:'Phase 1 Review: Milestone Check',detail:'All-hands 60-min. Venue locked? Sponsor responses in? Speaker lists drafted? Series Ep 01 live? Identify red-flags heading into Phase 2.',owners:['marlon','bubba','tia','joe','syreeta','jrich'],meeting:true,content:false},
+  {phase:1,date:'Jun 16-20',title:'Sponsor Wave 1 Follow-Up',detail:'Tia does first follow-up on all outbound. Logs status in shared tracker. Flags any Marquee-tier warm responses to Marlon.',owners:['tia','marlon'],meeting:false,content:false},
+  {phase:1,date:'Jun 16-20',title:'Event Website Live',detail:'Bubba publishes event page: date, location, 3-act format, team, initial sponsor logos, and ticket registration.',owners:['bubba'],meeting:false,content:false},
+  {phase:1,date:'Jun 28',title:'Ep 02 Drops: Why Your Vote Is a Money Vote',detail:'Tia featured. Voter registration angle. Builds civic framing early. Bubba amplifies on SWC GA channels.',owners:['jrich','tia','bubba'],meeting:false,content:true},
+
+  // PHASE 2
+  {phase:2,date:'Jun 21-28',title:'Public Announcement Drop',detail:'Bubba executes launch across all channels. Press release to Atlanta media. Ep 02 drop woven into launch week comms.',owners:['bubba','joe','marlon'],meeting:false,content:false},
+  {phase:2,date:'Jun 21-28',title:'Speaker Confirmations Begin',detail:'Joe locks in first 3-5 Build track speakers. Tia confirms Rally opener (Marlon for close already locked). Written confirmations logged.',owners:['joe','tia'],meeting:false,content:false},
+  {phase:2,date:'Jun 21-28',title:'Sponsorship Deadline Comms',detail:'July 31 deadline messaging goes out with deck. Urgency framing: tier allocations close on rolling basis.',owners:['tia','marlon'],meeting:false,content:false},
+  {phase:2,date:'Jun 28-Jul 5',title:'Ep 03 Recorded: Wallets, Stablecoins & the Black Dollar',detail:'JRich + Syreeta or a Black fintech founder. The practical economics of crypto for Black communities. Drops Jul 12.',owners:['jrich','syreeta','bubba'],meeting:false,content:true},
+  {phase:2,date:'Jul 1-7',title:'HBCU & University Outreach',detail:'Syreeta begins targeted outreach to Spelman, Morehouse, Clark Atlanta, Georgia State student orgs and crypto clubs.',owners:['syreeta'],meeting:false,content:false},
+  {phase:2,date:'Jul 1-7',title:'Incubator Demo Slots Curated',detail:'Joe selects 4-6 ABC incubator companies for the activation floor. Sends briefing on demo format and what sponsors will see.',owners:['joe'],meeting:false,content:false},
+  {phase:2,date:'Jul 1-7',title:'Friday Reception Guest List',detail:'Marlon + Tia build the VIP Friday night reception list: confirmed sponsors, speakers, out-of-town partners. Cap at 80 pax.',owners:['marlon','tia'],meeting:false,content:false},
+  {phase:2,date:'Jul 7',title:'Mid-Program Check: Programming & Rally',detail:'Joe + Tia + Marlon. 60 min. Speaker confirmations reviewed, Rally civic agenda locked, incubator floor layout decided.',owners:['joe','tia','marlon'],meeting:true,content:false},
+  {phase:2,date:'Jul 12',title:'Ep 03 Drops: Wallets, Stablecoins & the Black Dollar',detail:'Syreeta featured. Noob-friendly but culturally resonant. Amplified through HBCU student channels.',owners:['jrich','syreeta','bubba'],meeting:false,content:true},
+  {phase:2,date:'Jul 8-14',title:'F&B Contract Signed',detail:'Tia locks F&B vendor. Menu aligned to event arc: daytime, afternoon, evening.',owners:['tia'],meeting:false,content:false},
+  {phase:2,date:'Jul 8-14',title:'Afterparty Talent Booked',detail:'JRich finalizes lineup. Contracts signed. Bubba gets bios + photos for event materials.',owners:['jrich','bubba'],meeting:false,content:false},
+  {phase:2,date:'Jul 8-14',title:'Speaker Content Brief Sent',detail:'Joe and Tia send briefing docs to all confirmed speakers: format, timing, AV specs, topic alignment.',owners:['joe','tia'],meeting:false,content:false},
+  {phase:2,date:'Jul 12-18',title:'Ep 04 Recorded: Georgia on the Map',detail:'JRich + Marlon or a Georgia legislator. Why Georgia is ground zero for the crypto-politics fight. Drops Jul 26.',owners:['jrich','marlon','bubba'],meeting:false,content:true},
+  {phase:2,date:'Jul 15-22',title:'Skylark On-Site Build',detail:'Joe and the Skylark team build out the gamified attendee experience: quests, check-in flow, wallet drop mechanic. Alpha ready.',owners:['joe'],meeting:false,content:false},
+  {phase:2,date:'Jul 15-22',title:'Rally Civic Agenda Locked',detail:'Tia finalizes the Rally program: opening, legislative speakers, policy moment, candidate remarks, Marlon close.',owners:['tia','marlon'],meeting:false,content:false},
+  {phase:2,date:'Jul 22',title:'Sponsor Commitment Review',detail:'Marlon + Tia + Joe. 45 min. Tally all confirmed, pending, and cold sponsors. Decide whether to extend July 31 deadline or hold firm.',owners:['marlon','tia','joe'],meeting:true,content:false},
+  {phase:2,date:'Jul 26',title:'Ep 04 Drops: Georgia on the Map',detail:'Marlon or a legislator featured. The political stakes laid bare. Timed 5 weeks before the voter registration deadline.',owners:['jrich','marlon','bubba'],meeting:false,content:true},
+  {phase:2,date:'Jul 23-31',title:'Sponsor Contracts Closed',detail:'Tia executes all remaining signed sponsor contracts. Invoices sent. Payments tracked.',owners:['tia'],meeting:false,content:false},
+  {phase:2,date:'Jul 23-31',title:'Student Registration Campaign',detail:'Syreeta launches HBCU-specific registration push. Target: 75+ student attendees.',owners:['syreeta'],meeting:false,content:false},
+
+  // PHASE 3
+  {phase:3,date:'Aug 1-7',title:'Speaker Reveal Campaign',detail:'Bubba executes weekly speaker announcement drops. Episode drops and speaker reveals coordinated as a single content rhythm.',owners:['bubba','joe','tia'],meeting:false,content:false},
+  {phase:3,date:'Aug 1-7',title:'Voter Registration Partnership',detail:'Tia confirms partnership with a Georgia voter registration org to staff a table at the event.',owners:['tia'],meeting:false,content:false},
+  {phase:3,date:'Aug 1-7',title:'AV & Production Vendor Locked',detail:'Tia contracts AV/staging. Joe provides Skylark tech requirements. JRich provides afterparty production specs.',owners:['tia','joe','jrich'],meeting:false,content:false},
+  {phase:3,date:'Aug 1-7',title:'Ep 05 Recorded: Building in the South',detail:'JRich + a regional founder from ABC incubator cohort. What it means to build a crypto company in Atlanta. Drops Aug 9.',owners:['jrich','joe','bubba'],meeting:false,content:true},
+  {phase:3,date:'Aug 8',title:'Production Walkthrough: Ops & Tech',detail:'Tia + Joe + JRich. 90 min. Walk through the full event day hour-by-hour. Identify production hand-offs between The Build, Rally, and Afterparty.',owners:['tia','joe','jrich'],meeting:true,content:false},
+  {phase:3,date:'Aug 9',title:'Ep 05 Drops: Building in the South',detail:'Regional founder featured. ABC incubator spotlight. Bubba routes to Atlanta tech press and startup channels.',owners:['jrich','joe','bubba'],meeting:false,content:true},
+  {phase:3,date:'Aug 8-12',title:'Ep 06 Recorded: Music, Money & Masters',detail:'JRich in his own lane - ownership rights, NFTs, and what blockchain means for music artists. Pure culture. Drops Aug 16.',owners:['jrich','bubba'],meeting:false,content:true},
+  {phase:3,date:'Aug 8-15',title:'Run-of-Show Draft v1',detail:'Tia drafts the master Run-of-Show. Joe inputs Build timing. JRich inputs Afterparty sequence. Bubba adds comms moments.',owners:['tia','joe','jrich','bubba'],meeting:false,content:false},
+  {phase:3,date:'Aug 8-15',title:'Media & Press Outreach',detail:'Bubba pitches Atlanta Journal-Constitution, local crypto/tech media, SWC national comms channels. Series episodes used as proof of traction.',owners:['bubba'],meeting:false,content:false},
+  {phase:3,date:'Aug 16',title:'Ep 06 Drops: Music, Money & Masters',detail:'JRich most personal episode - ownership, masters, and blockchain from an artist POV. His strongest network amplification moment.',owners:['jrich','bubba'],meeting:false,content:true},
+  {phase:3,date:'Aug 14-20',title:'Ep 07 Recorded: Register. Show Up. Vote.',detail:'JRich + Tia + a youth voter advocate. Voter registration drive episode. Drops Aug 23 - exactly 17 days before GA voter reg deadline Oct 5.',owners:['jrich','tia','bubba'],meeting:false,content:true},
+  {phase:3,date:'Aug 15-22',title:'Attendee Comm Sequence Live',detail:'Bubba builds and sends the pre-event email/SMS sequence for registered attendees: what to expect, what to bring, how to get a wallet.',owners:['bubba'],meeting:false,content:false},
+  {phase:3,date:'Aug 15-22',title:'Skylark Beta Test',detail:'Joe runs Skylark QA with a small internal group. Test the quest flow, wallet drop, and check-in UX. Fix critical bugs.',owners:['joe'],meeting:false,content:false},
+  {phase:3,date:'Aug 22',title:'Run-of-Show Review: All Hands',detail:'Full team, 90 min. Walk through the complete Saturday timeline. Every handoff identified. Every person knows their moment.',owners:['marlon','bubba','tia','joe','syreeta','jrich'],meeting:true,content:false},
+  {phase:3,date:'Aug 23',title:'Ep 07 Drops: Register. Show Up. Vote.',detail:'The civic inflection point. Voter registration CTA embedded in episode. Tia and SWC network amplify hard.',owners:['jrich','tia','bubba'],meeting:false,content:true},
+  {phase:3,date:'Aug 22-27',title:'Ep 08 Recorded: The Noob Starter Pack',detail:'JRich + Syreeta. What a first-time crypto person needs to know before walking into BPS. The bridge episode for the skeptical audience. Drops Aug 30.',owners:['jrich','syreeta','bubba'],meeting:false,content:true},
+  {phase:3,date:'Aug 22-31',title:'Final Speaker Confirmations',detail:'Joe and Tia send final logistics to all speakers: parking, green room, soundcheck time, slide submission deadline.',owners:['joe','tia'],meeting:false,content:false},
+  {phase:3,date:'Aug 22-31',title:'Ticket Sales Push',detail:'Bubba executes final registration push. Social countdown content. Paid boost if needed.',owners:['bubba','tia'],meeting:false,content:false},
+  {phase:3,date:'Aug 30',title:'Ep 08 Drops: The Noob Starter Pack',detail:'Syreeta featured. Designed for the curious but uninformed. Drives late registrations from people on the fence.',owners:['jrich','syreeta','bubba'],meeting:false,content:true},
+  {phase:3,date:'Sep 1-5',title:'All Sponsor Materials Due',detail:'Tia closes sponsor asset submissions. Bubba finalizes all signage files for print.',owners:['tia','bubba'],meeting:false,content:false},
+
+  // PHASE 4
+  {phase:4,date:'Sep 1-4',title:'Ep 09 Recorded: NFTs, Culture & Ownership',detail:'JRich + a visual artist from the Atlanta scene. On-site activation floor preview - the NFT gallery live at BPS. Drops Sep 6.',owners:['jrich','joe','bubba'],meeting:false,content:true},
+  {phase:4,date:'Sep 1-4',title:'Ep 10 Recorded: Candidates on Crypto',detail:'JRich + Tia + a confirmed Rally-stage Congressional candidate. The policy stakes made real. Drops Sep 6 as a double-drop.',owners:['jrich','tia','bubba'],meeting:false,content:true},
+  {phase:4,date:'Sep 6',title:'T-Minus 2 Weeks: Final Ops Sync',detail:'Full team, 60 min. Run-of-Show v-final reviewed. Vendor contacts confirmed. Day-of team assignments locked.',owners:['marlon','bubba','tia','joe','syreeta','jrich'],meeting:true,content:false},
+  {phase:4,date:'Sep 6',title:'DOUBLE DROP: Ep 09 & Ep 10',detail:'Two-episode launch to open the final stretch. Ep 09 (culture/NFTs) + Ep 10 (candidates/policy). Maximum noise two weeks out.',owners:['jrich','bubba'],meeting:false,content:true},
+  {phase:4,date:'Sep 6-10',title:'Signage & Print Sent to Vendor',detail:'Bubba sends all signage, banners, and printed materials to production vendor. Rush print window confirmed.',owners:['bubba'],meeting:false,content:false},
+  {phase:4,date:'Sep 6-10',title:'Legislator & Candidate Final Confirmations',detail:'Tia does final confirmation calls with all Rally-stage guests. Provides green room info, parking, and security protocol.',owners:['tia'],meeting:false,content:false},
+  {phase:4,date:'Sep 8-11',title:'Ep 11 Recorded: What Happens at BPS',detail:'JRich + Tia + Joe + Marlon. Full preview episode: the three acts explained, what attendees should bring, how Skylark works on-site. Drops Sep 13.',owners:['jrich','joe','tia','bubba','marlon'],meeting:false,content:true},
+  {phase:4,date:'Sep 11-13',title:'Venue Load-In & Tech Setup',detail:'Tia coordinates venue load-in. Joe on-site for Skylark hardware setup. JRich production team does afterparty stage build.',owners:['tia','joe','jrich'],meeting:false,content:false},
+  {phase:4,date:'Sep 13',title:'Ep 11 Drops: What Happens at BPS',detail:'The final hype episode. Walk-through of all three acts. Final ticket push attached. JRich and Joe and Tia share with their full networks.',owners:['jrich','joe','tia','bubba'],meeting:false,content:true},
+  {phase:4,date:'Sep 14',title:'Speaker Rehearsal / Soundcheck Day',detail:'Joe runs Build track speaker check-ins. Tia runs Rally speaker walk-throughs. JRich does full afterparty sound check. Bubba captures content.',owners:['joe','tia','jrich','bubba'],meeting:false,content:false},
+  {phase:4,date:'Sep 15',title:'Friday Reception: VIP Night',detail:'Marlon and Tia host. Sponsors, out-of-town speakers, legislators, and key partners. 80-person intimate kickoff. JRich provides music curation.',owners:['marlon','tia','jrich'],meeting:false,content:false},
+  {phase:4,date:'Sep 18',title:'Pre-Event Day Setup',detail:'All hands on deck. Final venue prep, signage installation, registration desk setup, AV check.',owners:['marlon','bubba','tia','joe','syreeta','jrich'],meeting:false,content:false},
+  {phase:4,date:'Sep 19',title:'EVENT DAY: Block Party South',detail:'12pm: The Build opens. 4pm: The Rally. 7pm: The Afterparty. Crypto, culture, and the southern vote.',owners:['marlon','bubba','tia','joe','syreeta','jrich'],meeting:false,content:false},
+  {phase:4,date:'Sep 19',title:'Ep 12 LIVE: From Block Party South',detail:'JRich goes live from the event - short-form clips, interviews on the floor, Rally moments, afterparty footage. The series finale IS the event.',owners:['jrich','bubba'],meeting:false,content:true}
+];
+
+var episodes = [
+  {num:'01',date:'Jun 14',title:'What Is Crypto, Really?',track:'build',desc:'The foundation episode. JRich and Joe break down what crypto actually is - not for the initiated, but for someone who has heard about it everywhere and still feels lost. Demystifies wallets, blockchain, and why it matters to everyday people in Atlanta.',formats:['20-min video','Reel cut','Audiogram'],hosts:'JRich + Joe',guest:'ABC builder / Marlon',status:'upcoming'},
+  {num:'02',date:'Jun 28',title:'Why Your Vote Is a Money Vote',track:'rally',desc:'The civic framing episode. Tia joins JRich to explain the connection between the 2026 midterms, crypto policy legislation, and what is actually at stake for the southern voter. Georgia-specific framing throughout.',formats:['20-min video','60-sec short','Audiogram'],hosts:'JRich + Tia',guest:'SWC GA member',status:'upcoming'},
+  {num:'03',date:'Jul 12',title:'Wallets, Stablecoins & the Black Dollar',track:'build',desc:'The economic empowerment episode. How crypto tools connect to financial sovereignty - stablecoins as a practical money tool, wallets as a bank account you control. Told through the lens of Black economic history and the future.',formats:['20-min video','Reel cut','Audiogram'],hosts:'JRich + Syreeta',guest:'Black fintech founder',status:'upcoming'},
+  {num:'04',date:'Jul 26',title:'Georgia on the Map',track:'rally',desc:'Why Georgia is the most important state in the crypto-politics fight. Marlon or a Georgia legislator joins JRich to map out the battleground: SWC voter numbers, competitive districts, and the role Atlanta plays in setting the national tone.',formats:['20-min video','60-sec short','Audiogram'],hosts:'JRich + Marlon',guest:'GA legislator',status:'anchor'},
+  {num:'05',date:'Aug 9',title:'Building in the South',track:'build',desc:'A spotlight on what it means to build a Web3 company in Atlanta in 2026. JRich talks with a founder from ABC incubator cohort about the journey, the community, and what the South offers that Silicon Valley does not.',formats:['20-min video','Reel cut','Audiogram'],hosts:'JRich + Joe',guest:'ABC incubator founder',status:'upcoming'},
+  {num:'06',date:'Aug 16',title:'Music, Money & Masters',track:'culture',desc:'JRich most personal episode. From the music side - ownership rights, master recordings, and what blockchain technology actually means for artists trying to keep what they create. Bridges the cultural audience into the crypto conversation.',formats:['20-min video','Short-form clip','Audiogram'],hosts:'JRich',guest:'Atlanta artist / producer',status:'anchor'},
+  {num:'07',date:'Aug 23',title:'Register. Show Up. Vote.',track:'rally',desc:'The voter mobilization episode, dropped 17 days before the Georgia voter registration deadline. JRich + Tia + a youth voting advocate make the explicit case for crypto-literate voters to get registered and show up in November.',formats:['20-min video','60-sec short','Registration CTA card'],hosts:'JRich + Tia',guest:'Youth voter advocate',status:'upcoming'},
+  {num:'08',date:'Aug 30',title:'The Noob Starter Pack',track:'crossover',desc:'Syreeta episode. The complete beginner guide to walking into Block Party South and not feeling lost - what a wallet is, how to get one, what to expect at each act, and why the event matters.',formats:['20-min video','Reel cut','Step-by-step graphic'],hosts:'JRich + Syreeta',guest:'',status:'upcoming'},
+  {num:'09',date:'Sep 6',title:'NFTs, Culture & Ownership',track:'build',desc:'A deep dive into the NFT gallery that will live on the activation floor at BPS. JRich brings in a visual artist from the Atlanta creative scene to talk about what blockchain means for cultural ownership.',formats:['20-min video','Short-form clip','Event preview'],hosts:'JRich + Joe',guest:'Atlanta visual artist',status:'upcoming'},
+  {num:'10',date:'Sep 6',title:'Candidates on Crypto',track:'rally',desc:'DOUBLE DROP with Ep 09. A confirmed Congressional candidate from the Rally stage joins JRich and Tia. What are they actually proposing? What does crypto-friendly legislation look like?',formats:['20-min video','60-sec clip','Voter CTA'],hosts:'JRich + Tia',guest:'Congressional candidate',status:'anchor'},
+  {num:'11',date:'Sep 13',title:'What Happens at BPS',track:'crossover',desc:'The final hype episode, one week out. JRich + Joe walk through the full Saturday arc - The Build, The Rally, The Afterparty. What to bring, how Skylark works, why the afterparty lineup is worth staying for.',formats:['20-min video','Full event preview clip','Ticket CTA'],hosts:'JRich + Joe + Marlon',guest:'Bubba (cameo)',status:'finale'},
+  {num:'12',date:'Sep 19',title:'LIVE from Block Party South',track:'culture',desc:'The series finale is the event itself. JRich captures short-form content throughout the day: Build floor interviews, Rally stage moments, afterparty energy. Content drops that evening and through the week after.',formats:['Live IG clips','Day-of content drops','Post-event recap'],hosts:'JRich',guest:'Everyone at BPS',status:'finale'}
+];
+
+function renderDots(owners) {
+  return owners.map(function(o) {
+    return '<div class="odot" style="background:' + (COLORS[o]||'#555') + '" title="' + o + '"></div>';
+  }).join('');
+}
+
+function renderTask(t) {
+  var cls = t.meeting ? 'is-meeting' : t.content ? 'is-content' : '';
+  var badge = t.meeting
+    ? '<div class="badge badge-meeting">Meeting</div>'
+    : t.content ? '<div class="badge badge-content">Content</div>' : '';
+  return '<div class="task-row ' + cls + '" data-owners="' + t.owners.join(',') + '">'
+    + '<div class="task-date">' + t.date + '</div>'
+    + '<div><div class="task-title">' + t.title + '</div><div class="task-detail">' + t.detail + '</div></div>'
+    + '<div class="task-meta">' + badge + '<div class="owner-dots">' + renderDots(t.owners) + '</div></div>'
+    + '</div>';
+}
+
+[1,2,3,4].forEach(function(p) {
+  var el = document.getElementById('grid' + p);
+  if (el) el.innerHTML = tasks.filter(function(t){ return t.phase === p; }).map(renderTask).join('');
+});
+
+function renderEp(ep) {
+  var sLabel = ep.status==='anchor' ? 'Anchor Ep' : ep.status==='finale' ? 'Finale' : 'Upcoming';
+  var sCls   = ep.status==='anchor' ? 'anchor'   : ep.status==='finale' ? 'finale'  : 'upcoming';
+  var tLabel = ep.track==='build' ? 'The Build' : ep.track==='rally' ? 'The Rally' : ep.track==='culture' ? 'Culture' : 'Crossover';
+  var guest  = ep.guest ? '<br>Guest: ' + ep.guest : '';
+  return '<div class="ep-card" data-track="' + ep.track + '">'
+    + '<div class="ep-top">'
+    + '<div class="ep-num">' + ep.num + '</div>'
+    + '<div class="ep-main">'
+    + '<div class="ep-header"><div class="ep-title">' + ep.title + '</div><div class="ep-track ' + ep.track + '">' + tLabel + '</div></div>'
+    + '<div class="ep-desc">' + ep.desc + '</div>'
+    + '<div class="ep-formats">' + ep.formats.map(function(f){ return '<div class="ep-format">'+f+'</div>'; }).join('') + '</div>'
+    + '</div>'
+    + '<div class="ep-meta">'
+    + '<div class="ep-date">Drops ' + ep.date + '</div>'
+    + '<div class="ep-who"><strong>' + ep.hosts + '</strong>' + guest + '</div>'
+    + '<div class="ep-status ' + sCls + '">' + sLabel + '</div>'
+    + '</div></div></div>';
+}
+
+var epGrid = document.getElementById('episodesGrid');
+if (epGrid) epGrid.innerHTML = episodes.map(renderEp).join('');
+
+// TAB SWITCHING
+document.querySelectorAll('.tab-btn').forEach(function(btn) {
+  btn.addEventListener('click', function(e) {
+    var id = 'tab-' + e.currentTarget.getAttribute('data-tab');
+    document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+    e.currentTarget.classList.add('active');
+    var panel = document.getElementById(id);
+    if (panel) panel.classList.add('active');
+  });
+});
+
+// EPISODE FILTER
+document.querySelectorAll('.ep-btn').forEach(function(btn) {
+  btn.addEventListener('click', function(e) {
+    var track = e.currentTarget.getAttribute('data-track');
+    document.querySelectorAll('.ep-btn').forEach(function(b){ b.classList.remove('active'); });
+    e.currentTarget.classList.add('active');
+    document.querySelectorAll('.ep-card').forEach(function(card) {
+      card.style.display = (track==='all' || card.getAttribute('data-track')===track) ? 'block' : 'none';
+    });
+  });
+});
+
+// COUNTDOWN
+function updateCountdown() {
+  var diff = new Date('2026-09-19T12:00:00') - new Date();
+  var el = document.getElementById('countdown');
+  if (el) el.textContent = 'T-' + Math.floor(diff/86400000) + ' days';
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+</script>
+</body>
+</html>
