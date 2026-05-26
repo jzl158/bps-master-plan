@@ -28,6 +28,7 @@
   .tab-btn:hover{color:var(--white);}
   .tab-btn.active{color:var(--white);border-bottom-color:var(--orange);}
   .tab-btn.ct.active{color:var(--content);border-bottom-color:var(--content);}
+  .tab-btn.bp.active{color:#38BDF8;border-bottom-color:#38BDF8;}
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
 
@@ -132,6 +133,193 @@
   .ep-status.upcoming{color:var(--muted);border:1px solid var(--border);}
   .ep-status.anchor{color:var(--orange);border:1px solid var(--orange);}
   .ep-status.finale{color:var(--content);border:1px solid var(--content);}
+
+  /* BLOCK PARTIES TAB */
+  .bp-hero {
+    background: var(--gray);
+    border: 1px solid var(--border);
+    border-top: 2px solid #38BDF8;
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .bp-hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .bp-hero-title span { color: #38BDF8; }
+  .bp-hero-sub { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .bp-hero-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .bp-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .bp-pill.hot { color: #38BDF8; border-color: #38BDF8; }
+  .bp-hero-meta { display: grid; gap: 12px; }
+
+  .bp-map-strip {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-bottom: 32px;
+    padding-bottom: 4px;
+  }
+  .bp-map-stop {
+    flex-shrink: 0;
+    background: var(--gray);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--muted);
+    text-align: center;
+    min-width: 100px;
+    position: relative;
+  }
+  .bp-map-stop::after {
+    content: '→';
+    position: absolute;
+    right: -14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--border);
+    font-size: 12px;
+  }
+  .bp-map-stop:last-child::after { display: none; }
+  .bp-map-stop.finale {
+    border-color: #38BDF8;
+    color: #38BDF8;
+    background: rgba(56,189,248,0.06);
+  }
+  .bp-map-stop .stop-city { font-weight: 700; color: var(--white); font-size: 12px; display: block; margin-bottom: 2px; }
+
+  .bp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 48px; }
+  @media (max-width: 900px) { .bp-grid { grid-template-columns: 1fr; } }
+
+  .bp-card {
+    background: var(--gray);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  .bp-card:hover { background: var(--gray2); }
+  .bp-card.finale-card {
+    grid-column: 1 / -1;
+    border-color: #38BDF8;
+    border-top: 2px solid #38BDF8;
+  }
+
+  .bp-card-top {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .bp-stop-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--border);
+    padding: 14px 10px 14px 14px;
+    display: flex;
+    align-items: center;
+    border-right: 1px solid var(--border);
+  }
+  .bp-card-header { padding: 12px 16px; }
+  .bp-city-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  .bp-region {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .bp-status-pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin: 14px 14px 0 0;
+    height: fit-content;
+    white-space: nowrap;
+  }
+  .bp-status-pill.planning { color: var(--muted); border: 1px solid var(--border); }
+  .bp-status-pill.confirmed { color: #34D399; border: 1px solid #34D399; }
+  .bp-status-pill.finale { color: #38BDF8; border: 1px solid #38BDF8; }
+
+  .bp-card-body { padding: 14px 16px; }
+  .bp-desc { font-size: 12px; color: var(--muted); line-height: 1.55; margin-bottom: 12px; }
+
+  .bp-details { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bp-detail {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 8px 10px;
+  }
+  .bp-detail-key {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+  .bp-detail-val { font-size: 12px; font-weight: 500; }
+
+  .bp-content-note {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: rgba(251,113,133,0.06);
+    border: 1px solid rgba(251,113,133,0.2);
+    border-radius: 3px;
+    font-size: 11px;
+    color: var(--content);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .bp-owners-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .bp-owners-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
 </style>
 </head>
 <body>
@@ -147,6 +335,7 @@
 <div class="tabs">
   <button class="tab-btn active" data-tab="plan">📋 Project Plan</button>
   <button class="tab-btn ct" data-tab="content">🎙 Content Series</button>
+  <button class="tab-btn bp" data-tab="blockparties">🗺 Block Parties</button>
 </div>
 
 <!-- ═══════════ PROJECT PLAN TAB ═══════════ -->
@@ -298,6 +487,298 @@
     </div>
 
     <div class="episodes-grid" id="episodesGrid"></div>
+  </div>
+</div>
+
+<!-- ═══════════ BLOCK PARTIES TAB ═══════════ -->
+<div class="tab-panel" id="tab-blockparties">
+  <div class="main">
+
+    <div class="bp-hero">
+      <div>
+        <div class="bp-hero-title">Seven Cities.<br><span>One State.</span></div>
+        <div class="bp-hero-sub">A grassroots series co-presented by ABC and Stand With Crypto Georgia, led by Tia Williams. Crypto, culture, civic engagement, and the southern vote — building city by city all year to Block Party South this September.</div>
+        <div class="bp-hero-pills">
+          <div class="bp-pill hot">Led by Tia Williams · SWC GA</div>
+          <div class="bp-pill">7 Cities + Finale</div>
+          <div class="bp-pill">ABC × Stand With Crypto</div>
+          <div class="bp-pill hot">Finale: Sep 19 · Atlanta</div>
+        </div>
+      </div>
+      <div class="bp-hero-meta">
+        <div class="meta-row"><div class="meta-key">Coalition Lead</div><div class="meta-val"><span style="color:#38BDF8">Tia Williams</span> — President, Stand With Crypto Georgia</div></div>
+        <div class="meta-row"><div class="meta-key">Presented by</div><div class="meta-val">Atlanta Blockchain Center × Stand With Crypto</div></div>
+        <div class="meta-row"><div class="meta-key">Format</div><div class="meta-val">Education · Coalition · Pledge — one day per city</div></div>
+        <div class="meta-row"><div class="meta-key">Content layer</div><div class="meta-val">3–5 min mini-doc per city · feeds Sound & Sovereignty</div></div>
+        <div class="meta-row"><div class="meta-key">Finale</div><div class="meta-val"><span style="color:#38BDF8">Block Party South</span> · Sep 19 · Atlanta · 350+</div></div>
+      </div>
+    </div>
+
+    <!-- CITY STRIP -->
+    <div class="bp-map-strip">
+      <div class="bp-map-stop"><span class="stop-city">Augusta</span>CSRA</div>
+      <div class="bp-map-stop"><span class="stop-city">Savannah</span>Coastal</div>
+      <div class="bp-map-stop"><span class="stop-city">Athens</span>NE Georgia</div>
+      <div class="bp-map-stop"><span class="stop-city">Columbus</span>West GA</div>
+      <div class="bp-map-stop"><span class="stop-city">Macon</span>Middle GA</div>
+      <div class="bp-map-stop"><span class="stop-city">Gainesville</span>North GA</div>
+      <div class="bp-map-stop"><span class="stop-city">Cartersville</span>NW Georgia</div>
+      <div class="bp-map-stop finale"><span class="stop-city">Atlanta</span>Sep 19 Finale</div>
+    </div>
+
+    <!-- CITY CARDS -->
+    <div class="bp-grid">
+
+      <!-- Augusta -->
+      <div class="bp-card">
+        <div class="bp-card-top">
+          <div class="bp-stop-num">01</div>
+          <div class="bp-card-header">
+            <div class="bp-city-name">Augusta</div>
+            <div class="bp-region">Central Savannah River Area</div>
+          </div>
+          <div class="bp-status-pill planning">Planning</div>
+        </div>
+        <div class="bp-card-body">
+          <div class="bp-desc">The east-of-Atlanta coalition. Historically under-engaged in crypto-policy conversations, historically essential to statewide outcomes. Economic mobility framing: jobs, ownership, founders — not abstract policy.</div>
+          <div class="bp-details">
+            <div class="bp-detail"><div class="bp-detail-key">Anchor</div><div class="bp-detail-val">Paine College</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Focus</div><div class="bp-detail-val">First-cycle HBCU voters</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Partners</div><div class="bp-detail-val">Paine College · CSRA civic orgs</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Date</div><div class="bp-detail-val">TBD · In planning</div></div>
+          </div>
+          <div class="bp-content-note">🎙 Mini-doc opportunity — Paine College founders + CSRA civic voice</div>
+          <div class="bp-owners-row">
+            <span class="bp-owners-label">Lead →</span>
+            <div class="odot" style="background:var(--tia)" title="Tia"></div>
+            <div class="odot" style="background:var(--marlon)" title="Marlon"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Savannah -->
+      <div class="bp-card">
+        <div class="bp-card-top">
+          <div class="bp-stop-num">02</div>
+          <div class="bp-card-header">
+            <div class="bp-city-name">Savannah</div>
+            <div class="bp-region">Coastal Georgia · The Port</div>
+          </div>
+          <div class="bp-status-pill planning">Planning</div>
+        </div>
+        <div class="bp-card-body">
+          <div class="bp-desc">Where the coast meets the code. Ties crypto to the coastal economy: ownership, supply chains, small-business stablecoin rails, and the makers and entrepreneurs already doing real work.</div>
+          <div class="bp-details">
+            <div class="bp-detail"><div class="bp-detail-key">Anchor</div><div class="bp-detail-val">Savannah State University</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Focus</div><div class="bp-detail-val">Coastal economy · ownership</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Partners</div><div class="bp-detail-val">SSU · Coastal civic orgs · Local makers</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Date</div><div class="bp-detail-val">TBD · In planning</div></div>
+          </div>
+          <div class="bp-content-note">🎙 Mini-doc opportunity — coastal economy + SSU founders on supply chain</div>
+          <div class="bp-owners-row">
+            <span class="bp-owners-label">Lead →</span>
+            <div class="odot" style="background:var(--tia)" title="Tia"></div>
+            <div class="odot" style="background:var(--marlon)" title="Marlon"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Athens -->
+      <div class="bp-card">
+        <div class="bp-card-top">
+          <div class="bp-stop-num">03</div>
+          <div class="bp-card-header">
+            <div class="bp-city-name">Athens</div>
+            <div class="bp-region">Northeast Georgia · The University Town</div>
+          </div>
+          <div class="bp-status-pill planning">Planning</div>
+        </div>
+        <div class="bp-card-body">
+          <div class="bp-desc">Where policy meets the next generation. Student-led policy energy, professors with research stakes, civic infrastructure built around campus life. The rules written this decade are the rules students live under for the next forty years.</div>
+          <div class="bp-details">
+            <div class="bp-detail"><div class="bp-detail-key">Anchor</div><div class="bp-detail-val">University of Georgia</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Focus</div><div class="bp-detail-val">Student-led policy energy</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Partners</div><div class="bp-detail-val">UGA · Athens civic orgs · student groups</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Date</div><div class="bp-detail-val">TBD · In planning</div></div>
+          </div>
+          <div class="bp-content-note">🎙 Mini-doc opportunity — UGA students on generational policy stakes</div>
+          <div class="bp-owners-row">
+            <span class="bp-owners-label">Lead →</span>
+            <div class="odot" style="background:var(--tia)" title="Tia"></div>
+            <div class="odot" style="background:var(--syreeta)" title="Syreeta"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columbus -->
+      <div class="bp-card">
+        <div class="bp-card-top">
+          <div class="bp-stop-num">04</div>
+          <div class="bp-card-header">
+            <div class="bp-city-name">Columbus</div>
+            <div class="bp-region">West Georgia · Chattahoochee Valley</div>
+          </div>
+          <div class="bp-status-pill planning">Planning</div>
+        </div>
+        <div class="bp-card-body">
+          <div class="bp-desc">The working-class block party. The frame is not "industry" — it's fees, fairness, and the working economy. Faith leaders co-host. What blockchain rails mean for small business, remittances, and a workforce left out of the financial-tech conversation.</div>
+          <div class="bp-details">
+            <div class="bp-detail"><div class="bp-detail-key">Anchor</div><div class="bp-detail-val">Columbus State University</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Focus</div><div class="bp-detail-val">Working-class economic narrative</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Partners</div><div class="bp-detail-val">Columbus State · faith leaders</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Date</div><div class="bp-detail-val">TBD · In planning</div></div>
+          </div>
+          <div class="bp-content-note">🎙 Mini-doc opportunity — faith leader + small business owner on remittances</div>
+          <div class="bp-owners-row">
+            <span class="bp-owners-label">Lead →</span>
+            <div class="odot" style="background:var(--tia)" title="Tia"></div>
+            <div class="odot" style="background:var(--marlon)" title="Marlon"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Macon -->
+      <div class="bp-card">
+        <div class="bp-card-top">
+          <div class="bp-stop-num">05</div>
+          <div class="bp-card-header">
+            <div class="bp-city-name">Macon</div>
+            <div class="bp-region">Middle Georgia · Cultural Crossroads</div>
+          </div>
+          <div class="bp-status-pill planning">Planning</div>
+        </div>
+        <div class="bp-card-body">
+          <div class="bp-desc">The cultural-policy intersection. Macon's music history becomes the framing device: culture, ownership, royalties, on-chain rails. The policy conversation follows the story, not the other way around.</div>
+          <div class="bp-details">
+            <div class="bp-detail"><div class="bp-detail-key">Anchor</div><div class="bp-detail-val">Mercer + Fort Valley State</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Focus</div><div class="bp-detail-val">Culture meets policy</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Partners</div><div class="bp-detail-val">Mercer · Fort Valley State · civic orgs</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Date</div><div class="bp-detail-val">TBD · In planning</div></div>
+          </div>
+          <div class="bp-content-note">🎙 Mini-doc opportunity — JRich natural fit · music history + ownership angle</div>
+          <div class="bp-owners-row">
+            <span class="bp-owners-label">Lead →</span>
+            <div class="odot" style="background:var(--tia)" title="Tia"></div>
+            <div class="odot" style="background:var(--jrich)" title="JRich"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gainesville -->
+      <div class="bp-card">
+        <div class="bp-card-top">
+          <div class="bp-stop-num">06</div>
+          <div class="bp-card-header">
+            <div class="bp-city-name">Gainesville</div>
+            <div class="bp-region">North Georgia · Diverse Exurban</div>
+          </div>
+          <div class="bp-status-pill planning">Planning</div>
+        </div>
+        <div class="bp-card-body">
+          <div class="bp-desc">The growth-belt block party. Fast-changing demographics, Latino civic infrastructure, suburban small-business owners. Multilingual by design. Remittances, ownership, and small-business access to financial tools.</div>
+          <div class="bp-details">
+            <div class="bp-detail"><div class="bp-detail-key">Anchor</div><div class="bp-detail-val">University of North Georgia</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Focus</div><div class="bp-detail-val">Multicultural new-Georgia voters</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Partners</div><div class="bp-detail-val">UNG · Hall County · multilingual orgs</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Date</div><div class="bp-detail-val">TBD · In planning</div></div>
+          </div>
+          <div class="bp-content-note">🎙 Mini-doc opportunity — multilingual framing · new-Georgia voter story</div>
+          <div class="bp-owners-row">
+            <span class="bp-owners-label">Lead →</span>
+            <div class="odot" style="background:var(--tia)" title="Tia"></div>
+            <div class="odot" style="background:var(--marlon)" title="Marlon"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cartersville -->
+      <div class="bp-card">
+        <div class="bp-card-top">
+          <div class="bp-stop-num">07</div>
+          <div class="bp-card-header">
+            <div class="bp-city-name">Cartersville</div>
+            <div class="bp-region">Northwest Georgia · The Unexpected Coalition</div>
+          </div>
+          <div class="bp-status-pill planning">Planning</div>
+        </div>
+        <div class="bp-card-body">
+          <div class="bp-desc">The block party nobody on a coastal email thread would have put on the map. That is exactly why we go. Bartow County is part of the swing math, the faith infrastructure is real, and small-business owners care about the same fees and access conversations everyone else does.</div>
+          <div class="bp-details">
+            <div class="bp-detail"><div class="bp-detail-key">Anchor</div><div class="bp-detail-val">Local civic / cultural venue</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Focus</div><div class="bp-detail-val">Showing up where no one expects</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Partners</div><div class="bp-detail-val">Bartow Co. faith + business leaders</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Date</div><div class="bp-detail-val">TBD · In planning</div></div>
+          </div>
+          <div class="bp-content-note">🎙 Mini-doc opportunity — faith leader + small-business owner, unexpected coalition story</div>
+          <div class="bp-owners-row">
+            <span class="bp-owners-label">Lead →</span>
+            <div class="odot" style="background:var(--tia)" title="Tia"></div>
+            <div class="odot" style="background:var(--marlon)" title="Marlon"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Atlanta Finale -->
+      <div class="bp-card finale-card">
+        <div class="bp-card-top">
+          <div class="bp-stop-num" style="color:#38BDF8">★</div>
+          <div class="bp-card-header">
+            <div class="bp-city-name" style="color:#38BDF8">Block Party South · Atlanta</div>
+            <div class="bp-region">The Grand Finale · West End · Sep 19, 2026</div>
+          </div>
+          <div class="bp-status-pill finale">Confirmed</div>
+        </div>
+        <div class="bp-card-body">
+          <div class="bp-desc">Everything converges here. The coalition, the founders, the voters, and the culture every regional block party built all land on one Saturday in Atlanta. One Saturday. Three acts. The deliverable is not impressions — the deliverable is a coalition that survives past the cycle.</div>
+          <div class="bp-details" style="grid-template-columns:repeat(4,1fr)">
+            <div class="bp-detail"><div class="bp-detail-key">Venue</div><div class="bp-detail-val">Atlanta · West End</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Date</div><div class="bp-detail-val" style="color:#38BDF8">Sep 19, 2026</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Format</div><div class="bp-detail-val">The Build · The Rally · The Afterparty</div></div>
+            <div class="bp-detail"><div class="bp-detail-key">Expected</div><div class="bp-detail-val">350+ attendees</div></div>
+          </div>
+          <div class="bp-content-note">🎙 Ep 12 · Sound & Sovereignty series finale — JRich goes live from the floor</div>
+          <div class="bp-owners-row">
+            <span class="bp-owners-label">Full team →</span>
+            <div class="odot" style="background:var(--marlon)" title="Marlon"></div>
+            <div class="odot" style="background:var(--bubba)" title="Bubba"></div>
+            <div class="odot" style="background:var(--tia)" title="Tia"></div>
+            <div class="odot" style="background:var(--joe)" title="Joe"></div>
+            <div class="odot" style="background:var(--syreeta)" title="Syreeta"></div>
+            <div class="odot" style="background:var(--jrich)" title="JRich"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ACTIVATION PLAYBOOK -->
+    <div class="meetings-section" style="border-top-color:#38BDF8">
+      <div class="meetings-header">
+        <div class="meetings-title">Activation Playbook</div>
+        <div class="meetings-badge" style="color:#38BDF8;border-color:#38BDF8">Each Block Party</div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq" style="color:#38BDF8">Act I</div>
+        <div><div class="meeting-name">Education</div><div class="meeting-desc">Local builders, policy basics, plain language. ABC curriculum adapted for each city's economic frame.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--joe)" title="Joe"></div><div class="odot" style="background:var(--syreeta)" title="Syreeta"></div></div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq" style="color:#38BDF8">Act II</div>
+        <div><div class="meeting-name">Coalition</div><div class="meeting-desc">Faith leaders, civic orgs, HBCU students, founders. Each block party has a local producer as trust-broker. ABC + SWC provide the curriculum.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--tia)" title="Tia"></div><div class="odot" style="background:var(--marlon)" title="Marlon"></div></div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq" style="color:#38BDF8">Act III</div>
+        <div><div class="meeting-name">Stand With Crypto Pledge</div><div class="meeting-desc">Tablets at the door, QR on the slides, follow-up via SWC Georgia distribution. Voter pledges + wallet on-ramps integrated at every stop.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--tia)" title="Tia"></div></div>
+      </div>
+      <div class="meeting-card">
+        <div class="meeting-freq" style="color:#38BDF8">Content</div>
+        <div><div class="meeting-name">Mini-Doc Per City</div><div class="meeting-desc">Each block party produces a 3–5 min mini-documentary. Founders, voters, faith leaders, students. Distributed by ABC + SWC + sponsors. Feeds the Sound & Sovereignty content series.</div></div>
+        <div class="owner-dots"><div class="odot" style="background:var(--jrich)" title="JRich"></div><div class="odot" style="background:var(--bubba)" title="Bubba"></div></div>
+      </div>
+    </div>
+
   </div>
 </div>
 
